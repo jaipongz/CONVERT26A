@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AVI to MP4 Converter</title>
+</head>
+<body>
+    <h2>Upload AVI → Convert to MP4</h2>
+
+    <input type="file" id="fileInput" accept=".avi" />
+    <button onclick="upload()">Convert</button>
+
+    <script>
+        async function upload() {
+            const fileInput = document.getElementById("fileInput");
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("Please select a file");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("video", file);
+
+            const response = await fetch("http://localhost:3000/convert", {
+                method: "POST",
+                body: formData
+            });
+
+            if (!response.ok) {
+                alert("Conversion failed");
+                return;
+            }
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "converted.mp4";
+            a.click();
+        }
+    </script>
+</body>
+</html>

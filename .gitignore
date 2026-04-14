@@ -1,0 +1,9 @@
+node_modules/
+
+# Runtime/generated files
+uploads/*
+outputs/*
+
+# Keep folder structure
+!uploads/.gitkeep
+!outputs/.gitkeep
